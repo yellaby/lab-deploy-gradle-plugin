@@ -1,3 +1,3 @@
-rootProject.name = "yechan-lab-deploy-gradle-plugin"
+rootProject.name = "lab-deploy-gradle-plugin"
 
-include(":service", ":infrastructure:git")
+include(":application", ":service", ":infrastructure", ":container-registry-git")
