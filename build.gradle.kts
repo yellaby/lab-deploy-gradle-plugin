@@ -1,11 +1,11 @@
 plugins {
-    `kotlin-dsl`
-    `maven-publish`
+    base
+    `kotlin-dsl` apply false
 }
 
-allprojects {
-    group = "io.github.yeachan05"
-    version = providers.gradleProperty("releaseVersion").getOrElse("0.1.0")
+subprojects {
+    group = "dev.labdeploy"
+    version = providers.gradleProperty("releaseVersion").getOrElse("0.2.0")
 
     repositories {
         gradlePluginPortal()
@@ -30,30 +30,17 @@ allprojects {
                     name = "Installer"
                     url = uri(rootProject.layout.buildDirectory.dir("installer-repository"))
                 }
-                maven {
-                    name = "GitHubPackages"
-                    url = uri("https://maven.pkg.github.com/yeachan05/yechan-lab-deploy-gradle-plugin")
-                    credentials {
-                        username = providers.environmentVariable("GITHUB_ACTOR").orNull
-                        password = providers.environmentVariable("GITHUB_TOKEN").orNull
+                providers.environmentVariable("GITHUB_REPOSITORY").orNull?.let { repository ->
+                    maven {
+                        name = "GitHubPackages"
+                        url = uri("https://maven.pkg.github.com/$repository")
+                        credentials {
+                            username = providers.environmentVariable("GITHUB_ACTOR").orNull
+                            password = providers.environmentVariable("GITHUB_TOKEN").orNull
+                        }
                     }
                 }
             }
-        }
-    }
-}
-
-dependencies {
-    implementation(project(":service"))
-    implementation(project(":infrastructure:git"))
-    implementation("com.google.cloud.tools:jib-gradle-plugin:3.5.4")
-}
-
-gradlePlugin {
-    plugins {
-        create("yechanLabDeploy") {
-            id = "io.github.yeachan05.yechan-lab-deploy-gradle-plugin"
-            implementationClass = "io.github.yeachan05.labdeploy.gradle.YechanLabDeployPlugin"
         }
     }
 }
