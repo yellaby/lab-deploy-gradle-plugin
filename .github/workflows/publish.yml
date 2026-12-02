@@ -1,0 +1,32 @@
+name: Publish Gradle plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: corretto
+          java-version: '17'
+          cache: gradle
+      - name: Test and publish Maven artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          ./gradlew test --console=plain "-PreleaseVersion=$version"
+          ./gradlew publishAllPublicationsToGitHubPackagesRepository --console=plain "-PreleaseVersion=$version"
