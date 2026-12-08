@@ -5,7 +5,7 @@ plugins {
 
 allprojects {
     group = "io.github.yeachan05"
-    version = providers.gradleProperty("releaseVersion").getOrElse("0.1.0")
+    version = providers.gradleProperty("releaseVersion").getOrElse("0.1.1")
 
     repositories {
         gradlePluginPortal()
@@ -32,7 +32,7 @@ allprojects {
                 }
                 maven {
                     name = "GitHubPackages"
-                    url = uri("https://maven.pkg.github.com/yeachan05/yechan-lab-deploy-gradle-plugin")
+                    url = uri("https://maven.pkg.github.com/yellaby/lab-deploy-gradle-plugin")
                     credentials {
                         username = providers.environmentVariable("GITHUB_ACTOR").orNull
                         password = providers.environmentVariable("GITHUB_TOKEN").orNull
@@ -52,7 +52,7 @@ dependencies {
 gradlePlugin {
     plugins {
         create("yechanLabDeploy") {
-            id = "io.github.yeachan05.yechan-lab-deploy-gradle-plugin"
+            id = "io.github.yeachan05.lab-deploy-gradle-plugin"
             implementationClass = "io.github.yeachan05.labdeploy.gradle.YechanLabDeployPlugin"
         }
     }
