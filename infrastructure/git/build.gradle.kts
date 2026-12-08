@@ -12,9 +12,9 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
     environment(mapOf(
-        "GIT_AUTHOR_NAME" to "Yechan Lab Deploy test",
+        "GIT_AUTHOR_NAME" to "Lab Deploy test",
         "GIT_AUTHOR_EMAIL" to "lab-deploy-test@example.invalid",
-        "GIT_COMMITTER_NAME" to "Yechan Lab Deploy test",
+        "GIT_COMMITTER_NAME" to "Lab Deploy test",
         "GIT_COMMITTER_EMAIL" to "lab-deploy-test@example.invalid",
     ))
 }

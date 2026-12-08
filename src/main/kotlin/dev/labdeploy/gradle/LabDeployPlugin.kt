@@ -1,9 +1,9 @@
-package io.github.yeachan05.labdeploy.gradle
+package dev.labdeploy.gradle
 
 import com.google.cloud.tools.jib.gradle.JibExtension
 import com.google.cloud.tools.jib.gradle.JibPlugin
-import io.github.yeachan05.labdeploy.git.GitImageManifest
-import io.github.yeachan05.labdeploy.service.PublishImage
+import dev.labdeploy.git.GitImageManifest
+import dev.labdeploy.service.PublishImage
 import org.gradle.api.GradleException
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -12,7 +12,7 @@ import org.gradle.kotlin.dsl.create
 import org.gradle.kotlin.dsl.getByType
 import java.util.UUID
 
-abstract class YechanLabDeployExtension {
+abstract class LabDeployExtension {
     abstract val imageRepository: Property<String>
     abstract val manifestRepository: Property<String>
     abstract val manifestBranch: Property<String>
@@ -21,14 +21,14 @@ abstract class YechanLabDeployExtension {
     abstract val containerName: Property<String>
 }
 
-class YechanLabDeployPlugin : Plugin<Project> {
+class LabDeployPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.pluginManager.apply(JibPlugin::class.java)
         val jib = project.extensions.getByType<JibExtension>()
-        val extension = project.extensions.create<YechanLabDeployExtension>("yechanLabDeploy")
+        val extension = project.extensions.create<LabDeployExtension>("labDeploy")
         val runId = UUID.randomUUID().toString()
-        val digest = project.layout.buildDirectory.file("yechan-lab-deploy/$runId.digest")
-        val workingDirectory = project.layout.buildDirectory.dir("yechan-lab-deploy/git")
+        val digest = project.layout.buildDirectory.file("lab-deploy/$runId.digest")
+        val workingDirectory = project.layout.buildDirectory.dir("lab-deploy/git")
         val sourceRevision = project.providers.environmentVariable("HOMELAB_SOURCE_REVISION")
 
         val imageRepository = extension.imageRepository
@@ -56,7 +56,7 @@ class YechanLabDeployPlugin : Plugin<Project> {
             notCompatibleWithConfigurationCache("Reads the deployment manifest from Git")
             doLast {
                 require(System.getProperty("jib.to.image") == null && System.getProperty("jib.outputPaths.digest") == null) {
-                    "Set the target with yechanLabDeploy.imageRepository. The plugin owns the Jib digest file."
+                    "Set the target with labDeploy.imageRepository. The plugin owns the Jib digest file."
                 }
                 previous = publish.value.prepare()
                 val output = digest.get().asFile
@@ -79,7 +79,7 @@ class YechanLabDeployPlugin : Plugin<Project> {
 
         project.afterEvaluate {
             if (!project.pluginManager.hasPlugin("org.springframework.boot")) {
-                throw GradleException("Apply org.springframework.boot to use the Yechan Lab deploy plugin")
+                throw GradleException("Apply org.springframework.boot to use the Lab deploy plugin")
             }
             val bootJar = project.tasks.named("bootJar")
             bootJar.configure { finalizedBy(record) }

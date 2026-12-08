@@ -4,8 +4,8 @@ plugins {
 }
 
 allprojects {
-    group = "io.github.yeachan05"
-    version = providers.gradleProperty("releaseVersion").getOrElse("0.1.1")
+    group = "dev.labdeploy"
+    version = providers.gradleProperty("releaseVersion").getOrElse("0.1.2")
 
     repositories {
         gradlePluginPortal()
@@ -51,9 +51,9 @@ dependencies {
 
 gradlePlugin {
     plugins {
-        create("yechanLabDeploy") {
-            id = "io.github.yeachan05.lab-deploy-gradle-plugin"
-            implementationClass = "io.github.yeachan05.labdeploy.gradle.YechanLabDeployPlugin"
+        create("labDeploy") {
+            id = "dev.labdeploy.lab-deploy-gradle-plugin"
+            implementationClass = "dev.labdeploy.gradle.LabDeployPlugin"
         }
     }
 }

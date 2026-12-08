@@ -1,6 +1,6 @@
-package io.github.yeachan05.labdeploy.git
+package dev.labdeploy.git
 
-import io.github.yeachan05.labdeploy.service.ImageManifest
+import dev.labdeploy.service.ImageManifest
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path

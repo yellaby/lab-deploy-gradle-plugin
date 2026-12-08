@@ -1,6 +1,6 @@
-package io.github.yeachan05.labdeploy.git
+package dev.labdeploy.git
 
-import io.github.yeachan05.labdeploy.service.PublishImage
+import dev.labdeploy.service.PublishImage
 
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Files

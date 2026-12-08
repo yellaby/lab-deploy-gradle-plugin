@@ -1,4 +1,4 @@
-package io.github.yeachan05.labdeploy.service
+package dev.labdeploy.service
 
 interface ImageManifest {
     fun snapshot(): String
