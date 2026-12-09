@@ -1,6 +1,6 @@
-package dev.labdeploy.git
+package io.github.yellaby.git
 
-import dev.labdeploy.service.ImageManifest
+import io.github.yellaby.service.ImageManifest
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path

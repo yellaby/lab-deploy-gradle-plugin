@@ -1,9 +1,9 @@
-package dev.labdeploy.gradle
+package io.github.yellaby.gradle
 
 import com.google.cloud.tools.jib.gradle.JibExtension
 import com.google.cloud.tools.jib.gradle.JibPlugin
-import dev.labdeploy.git.GitImageManifest
-import dev.labdeploy.service.PublishImage
+import io.github.yellaby.git.GitImageManifest
+import io.github.yellaby.service.PublishImage
 import org.gradle.api.GradleException
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -71,6 +71,9 @@ class LabDeployPlugin : Plugin<Project> {
             dependsOn(jibTask)
             doLast {
                 val imageDigest = digest.get().asFile.readText().trim()
+                require(imageDigest.matches(Regex("sha256:[0-9a-f]{64}"))) {
+                    "Jib did not produce a valid SHA-256 digest"
+                }
                 val commit = publish.value.record(imageDigest, previous)
                 logger.lifecycle("Argo CD desired image: ${imageRepository.get()}@$imageDigest")
                 logger.lifecycle("Git deployment revision: $commit")

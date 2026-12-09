@@ -4,8 +4,8 @@ plugins {
 }
 
 allprojects {
-    group = "dev.labdeploy"
-    version = providers.gradleProperty("releaseVersion").getOrElse("0.1.2")
+    group = "io.github.yellaby"
+    version = providers.gradleProperty("releaseVersion").getOrElse("0.1.3")
 
     repositories {
         gradlePluginPortal()
@@ -52,8 +52,8 @@ dependencies {
 gradlePlugin {
     plugins {
         create("labDeploy") {
-            id = "dev.labdeploy.lab-deploy-gradle-plugin"
-            implementationClass = "dev.labdeploy.gradle.LabDeployPlugin"
+            id = "io.github.yellaby.lab-deploy-gradle-plugin"
+            implementationClass = "io.github.yellaby.gradle.LabDeployPlugin"
         }
     }
 }
