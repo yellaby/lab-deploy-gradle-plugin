@@ -15,4 +15,6 @@ Kotlin으로 작성한 Spring Boot 배포 플러그인이다. `./gradlew deploy`
 
 `bootJar`, `assemble`, `build`는 기존 빌드만 실행한다. 배포를 실행하는 환경에서 플러그인을 적용하고 이미지 대상, Git 저장소, 브랜치, 패치 경로, Deployment와 컨테이너 이름을 `labDeploy` 확장에 지정한다.
 
+저장소 루트에서 `sdk env install`로 Corretto 25를 설치하고 `sdk env`로 활성화한다. Gradle Wrapper는 9.9.3을 사용하며 플러그인 바이트코드는 Java 17을 대상으로 빌드한다.
+
 로컬 검증은 `./gradlew test publishAllPublicationsToInstallerRepository`로 실행한다. Maven 테스트 산출물은 `build/installer-repository`에 생성된다.
